@@ -31,22 +31,43 @@
             <p class="px-4 text-xs font-semibold text-gray-400 uppercase tracking-wider">Management</p>
         </div>
 
-        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-50 cursor-not-allowed opacity-60">
-            <svg class="w-5 h-5 mr-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            Attendance
-        </a>
+        <!-- Attendance -->
+        <div x-data="{ open: {{ request()->routeIs('attendance.*') ? 'true' : 'false' }} }">
+            <button @click="open = !open" class="w-full flex justify-between items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('attendance.*') ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-3 {{ request()->routeIs('attendance.*') ? 'text-brand-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Attendance
+                </div>
+                <svg :class="{'rotate-180': open}" class="w-4 h-4 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div x-show="open" x-cloak class="pl-12 pr-4 space-y-1 mt-1">
+                <a href="{{ route('attendance.index') }}" class="block px-4 py-2 text-sm rounded-lg {{ request()->routeIs('attendance.index') ? 'text-brand-600 font-semibold' : 'text-gray-500 hover:text-gray-900' }}">My Attendance</a>
+                <a href="{{ route('attendance.report') }}" class="block px-4 py-2 text-sm rounded-lg {{ request()->routeIs('attendance.report') ? 'text-brand-600 font-semibold' : 'text-gray-500 hover:text-gray-900' }}">Daily Report</a>
+            </div>
+        </div>
 
-        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-50 cursor-not-allowed opacity-60">
-            <svg class="w-5 h-5 mr-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            Leave
-        </a>
+        <!-- Leave -->
+        <div x-data="{ open: {{ request()->routeIs('leave.*') ? 'true' : 'false' }} }">
+            <button @click="open = !open" class="w-full flex justify-between items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('leave.*') ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+                <div class="flex items-center">
+                    <svg class="w-5 h-5 mr-3 {{ request()->routeIs('leave.*') ? 'text-brand-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Leave
+                </div>
+                <svg :class="{'rotate-180': open}" class="w-4 h-4 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div x-show="open" x-cloak class="pl-12 pr-4 space-y-1 mt-1">
+                <a href="{{ route('leave.index') }}" class="block px-4 py-2 text-sm rounded-lg {{ request()->routeIs('leave.index') || request()->routeIs('leave.create') ? 'text-brand-600 font-semibold' : 'text-gray-500 hover:text-gray-900' }}">My Leave</a>
+                <a href="{{ route('leave.approvals') }}" class="block px-4 py-2 text-sm rounded-lg {{ request()->routeIs('leave.approvals') ? 'text-brand-600 font-semibold' : 'text-gray-500 hover:text-gray-900' }}">Approvals</a>
+            </div>
+        </div>
 
-        <a href="#" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-50 cursor-not-allowed opacity-60">
-            <svg class="w-5 h-5 mr-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <!-- Payroll -->
+        <a href="{{ route('payroll.index') }}" class="flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('payroll.*') ? 'bg-brand-50 text-brand-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900' }}">
+            <svg class="w-5 h-5 mr-3 {{ request()->routeIs('payroll.*') ? 'text-brand-600' : 'text-gray-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             Payroll

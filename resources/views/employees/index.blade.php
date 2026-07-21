@@ -59,12 +59,14 @@
                                                             <img class="h-10 w-10 rounded-full object-cover" src="{{ asset('storage/' . $employee->image) }}" alt="">
                                                         @else
                                                             <div class="h-10 w-10 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 font-bold">
-                                                                {{ substr($employee->first_name, 0, 1) . substr($employee->last_name, 0, 1) }}
+                                                                {{ substr($employee->first_name, 0, 1) }}{{ substr($employee->last_name, 0, 1) }}
                                                             </div>
                                                         @endif
                                                     </div>
                                                     <div class="ml-4">
-                                                        <div class="text-sm font-medium text-gray-900">{{ $employee->first_name }} {{ $employee->last_name }}</div>
+                                                        <a href="{{ route('employees.show', $employee->id) }}" class="text-sm font-medium text-gray-900 hover:text-brand-600 transition">
+                                                            {{ $employee->first_name }} {{ $employee->last_name }}
+                                                        </a>
                                                         <div class="text-sm text-gray-500">{{ $employee->email }}</div>
                                                     </div>
                                                 </div>

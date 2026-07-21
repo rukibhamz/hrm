@@ -1,0 +1,31 @@
+﻿
+Table: users
+ - id (char(36)) NOT NULL PRI NO DEFAULT
+ - company_id (char(36)) NOT NULL MUL NO DEFAULT
+ - name (varchar(255)) NOT NULL  NO DEFAULT
+ - email (varchar(255)) NOT NULL UNI NO DEFAULT
+ - email_verified_at (timestamp) NULL  NO DEFAULT
+ - password (varchar(255)) NOT NULL  NO DEFAULT
+ - remember_token (varchar(100)) NULL  NO DEFAULT
+ - created_at (timestamp) NULL  NO DEFAULT
+ - updated_at (timestamp) NULL  NO DEFAULT
+
+Table: sessions
+ - id (varchar(255)) NOT NULL PRI NO DEFAULT
+ - user_id (char(36)) NULL MUL NO DEFAULT
+ - ip_address (varchar(45)) NULL  NO DEFAULT
+ - user_agent (text) NULL  NO DEFAULT
+ - payload (longtext) NOT NULL  NO DEFAULT
+ - last_activity (int(11)) NOT NULL MUL NO DEFAULT
+
+Table: personal_access_tokens
+ - id (bigint(20) unsigned) NOT NULL PRI NO DEFAULT
+ - tokenable_type (varchar(255)) NOT NULL MUL NO DEFAULT
+ - tokenable_id (char(36)) NOT NULL  NO DEFAULT
+ - name (text) NOT NULL  NO DEFAULT
+ - token (varchar(64)) NOT NULL UNI NO DEFAULT
+ - abilities (text) NULL  NO DEFAULT
+ - last_used_at (timestamp) NULL  NO DEFAULT
+ - expires_at (timestamp) NULL MUL NO DEFAULT
+ - created_at (timestamp) NULL  NO DEFAULT
+ - updated_at (timestamp) NULL  NO DEFAULT

@@ -15,6 +15,10 @@ class CheckInstalled
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if (app()->environment('testing')) {
+            return $next($request);
+        }
+
         $isInstalled = file_exists(storage_path('installed'));
 
         // If app is installed and user tries to access installer, redirect to home

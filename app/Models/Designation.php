@@ -4,11 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Traits\Multitenant;
+
 class Designation extends Model
 {
-    use \Illuminate\Database\Eloquent\Factories\HasFactory;
+    use Multitenant, SoftDeletes, \Illuminate\Database\Eloquent\Factories\HasFactory;
 
-    protected $fillable = ['name', 'department_id'];
+    protected $fillable = ['company_id', 'department_id', 'name'];
 
     public function department()
     {

@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\AttendanceController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,7 +18,26 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::resource('employees', \App\Http\Controllers\EmployeeController::class);
+    // Employee Routes
+    Route::resource('employees', EmployeeController::class);
+    Route::post('/employees/{employee}/documents', [EmployeeController::class, 'uploadDocument'])->name('employees.documents.store');
+    Route::delete('/documents/{document}', [EmployeeController::class, 'deleteDocument'])->name('documents.destroy');
+    Route::post('/employees/{employee}/salary', [EmployeeController::class, 'updateSalary'])->name('employees.salary.update');
+    
+    // Attendance Routes
+    Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
+    Route::get('/attendance/report', [AttendanceController::class, 'report'])->name('attendance.report');
+    Route::post('/attendance/clock-in', [AttendanceController::class, 'clockIn'])->name('attendance.clockIn');
+    Route::post('/attendance/clock-out', [AttendanceController::class, 'clockOut'])->name('attendance.clockOut');
+
+    // Leave Routes
+    Route::resource('leave', \App\Http\Controllers\LeaveController::class)->only(['index', 'create', 'store']);
+    Route::get('/leave/approvals', [\App\Http\Controllers\LeaveController::class, 'approvals'])->name('leave.approvals');
+    Route::post('/leave/{id}/approve', [\App\Http\Controllers\LeaveController::class, 'approve'])->name('leave.approve');
+    Route::post('/leave/{id}/reject', [\App\Http\Controllers\LeaveController::class, 'reject'])->name('leave.reject');
+
+    // Payroll Routes
+    Route::resource('payroll', \App\Http\Controllers\PayrollController::class)->only(['index', 'create', 'store', 'show']);
 });
 
 require __DIR__.'/auth.php';

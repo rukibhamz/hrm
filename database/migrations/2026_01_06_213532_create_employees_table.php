@@ -12,11 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('employees', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
+            $table->uuid('company_id')->index();
+            $table->foreign('company_id')->references('id')->on('companies')->onDelete('cascade');
             $table->string('employee_id')->unique();
-            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
-            $table->foreignId('department_id')->nullable()->constrained()->nullOnDelete();
-            $table->foreignId('designation_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignUuid('user_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignUuid('department_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignUuid('designation_id')->nullable()->constrained()->nullOnDelete();
             $table->string('first_name');
             $table->string('last_name');
             $table->string('email')->unique();
@@ -28,6 +30,7 @@ return new class extends Migration
             $table->decimal('salary', 10, 2)->default(0);
             $table->string('image')->nullable();
             $table->enum('status', ['active', 'inactive', 'terminated'])->default('active');
+            $table->json('metadata')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

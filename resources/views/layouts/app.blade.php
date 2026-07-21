@@ -40,6 +40,10 @@
         <!-- Alpine.js (Required for Breeze) -->
         <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
+        <link rel="manifest" href="{{ asset('manifest.json') }}">
+        <meta name="theme-color" content="#0284c7">
+        <link rel="apple-touch-icon" href="{{ asset('logo.png') }}">
+
         <style>
             body { font-family: 'Poppins', 'Montserrat', sans-serif; }
             [x-cloak] { display: none !important; }
@@ -53,7 +57,7 @@
         <!-- Mobile & Tablet Menu Overlay (to be implemented if needed, using standard Breeze Nav for now on mobile) -->
 
         <!-- Main Content Wrapper -->
-        <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        <div class="flex-1 flex flex-col h-screen overflow-hidden md:ml-64">
             
             <!-- Top Navigation (User Menu Only for Desktop, Full Menu for Mobile) -->
             @include('layouts.navigation')
@@ -71,5 +75,19 @@
                 {{ $slot }}
             </main>
         </div>
+
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then(registration => {
+                            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                        })
+                        .catch(err => {
+                            console.log('ServiceWorker registration failed: ', err);
+                        });
+                });
+            }
+        </script>
     </body>
 </html>

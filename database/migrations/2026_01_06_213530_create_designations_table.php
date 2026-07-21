@@ -12,8 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('designations', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('department_id')->constrained()->cascadeOnDelete();
+            $table->uuid('id')->primary();
+            $table->foreignUuid('company_id')->constrained('companies')->onDelete('cascade');
+            $table->foreignUuid('department_id')->nullable()->constrained()->nullOnDelete();
             $table->string('name');
             $table->softDeletes();
             $table->timestamps();

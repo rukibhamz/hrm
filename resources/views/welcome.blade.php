@@ -80,15 +80,15 @@
              :class="{ 'bg-white/90 backdrop-blur-md shadow-sm py-4': scrolled, 'bg-transparent py-6': !scrolled }">
             <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
                 <div class="flex items-center gap-2">
-                    <x-application-logo class="w-8 h-8 transition-colors duration-300" :class="scrolled ? 'text-brand-600' : 'text-white'" />
-                    <span class="text-xl font-bold tracking-tight transition-colors duration-300" :class="scrolled ? 'text-gray-900' : 'text-white'">WhisperHRM</span>
+                    <x-application-logo class="w-8 h-8 transition-colors duration-300" x-bind:class="scrolled ? 'text-brand-600' : 'text-white'" />
+                    <span class="text-xl font-bold tracking-tight transition-colors duration-300" x-bind:class="scrolled ? 'text-gray-900' : 'text-white'">WhisperHRM</span>
                 </div>
                 <div class="flex items-center gap-4">
                     @if (Route::has('login'))
                         @auth
-                            <a href="{{ url('/dashboard') }}" class="font-medium hover:text-brand-600 transition" :class="scrolled ? 'text-gray-900' : 'text-white'">Dashboard</a>
+                            <a href="{{ url('/dashboard') }}" class="font-medium hover:text-brand-600 transition" x-bind:class="scrolled ? 'text-gray-900' : 'text-white'">Dashboard</a>
                         @else
-                            <a href="{{ route('login') }}" class="font-medium hover:text-brand-600 transition" :class="scrolled ? 'text-gray-900' : 'text-white'">Log in</a>
+                            <a href="{{ route('login') }}" class="font-medium hover:text-brand-600 transition" x-bind:class="scrolled ? 'text-gray-900' : 'text-white'">Log in</a>
                         @endauth
                     @endif
                 </div>

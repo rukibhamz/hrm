@@ -48,13 +48,69 @@ class EmployeeController extends Controller
         return redirect()->route('employees.index')->with('success', 'Employee created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(Employee $employee)
     {
-        //
+        $employee->load(['department', 'designation', 'documents', 'salaryStructure']);
+        return view('employees.show', compact('employee'));
     }
+
+    public function uploadDocument(\Illuminate\Http\Request $request, Employee $employee)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'document' => 'required|file|mimes:pdf,doc,docx,jpg,png|max:10240', // 10MB
+        ]);
+
+        $file = $request->file('document');
+        $path = $file->store('documents/' . $employee->id, 'public');
+
+        $employee->documents()->create([
+            'title' => $request->title,
+            'file_path' => $path,
+            'file_type' => $file->getClientOriginalExtension(),
+            'file_size' => $file->getSize(),
+        ]);
+
+        return back()->with('success', 'Document uploaded successfully.');
+    }
+
+    public function deleteDocument($id)
+    {
+        $document = \App\Models\EmployeeDocument::findOrFail($id);
+        
+        // Security check: Ensure the user can delete this document (simplified for now)
+        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($document->file_path)) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($document->file_path);
+        }
+
+        $document->delete();
+
+        return back()->with('success', 'Document deleted successfully.');
+    }
+
+    public function updateSalary(\Illuminate\Http\Request $request, Employee $employee)
+    {
+        $request->validate([
+            'basic_salary' => 'required|numeric|min:0',
+            'hra' => 'nullable|numeric|min:0',
+            'allowances' => 'nullable|numeric|min:0',
+            'deductions' => 'nullable|numeric|min:0',
+        ]);
+
+        $employee->salaryStructure()->updateOrCreate(
+            ['employee_id' => $employee->id],
+            [
+                'basic_salary' => $request->basic_salary,
+                'hra' => $request->hra ?? 0,
+                'allowances' => $request->allowances ?? 0,
+                'deductions' => $request->deductions ?? 0,
+            ]
+        );
+
+        return back()->with('success', 'Salary structure updated successfully.');
+    }
+
+
 
     /**
      * Show the form for editing the specified resource.

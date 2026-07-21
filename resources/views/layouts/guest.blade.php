@@ -37,6 +37,10 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+        <link rel="manifest" href="{{ asset('manifest.json') }}">
+        <meta name="theme-color" content="#0284c7">
+        <link rel="apple-touch-icon" href="{{ asset('logo.png') }}">
+
         <style>
             body { font-family: 'Poppins', 'Montserrat', sans-serif; }
         </style>
@@ -53,5 +57,13 @@
                 {{ $slot }}
             </div>
         </div>
+
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js');
+                });
+            }
+        </script>
     </body>
 </html>
